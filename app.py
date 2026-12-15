@@ -1,7 +1,6 @@
 from pathlib import Path
 
 import streamlit as st
-import streamlit.components.v1 as components
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 
@@ -171,12 +170,43 @@ def main() -> None:
     st.markdown(
         """
         <style>
-        [data-testid="stHeader"], [data-testid="stToolbar"], footer {
-            display: none;
+        html, body, [data-testid="stAppViewContainer"], [data-testid="stMain"] {
+            height: 100dvh !important;
+            overflow: hidden !important;
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+        [data-testid="stHeader"],
+        [data-testid="stToolbar"],
+        [data-testid="stDecoration"],
+        [data-testid="stStatusWidget"],
+        footer {
+            display: none !important;
         }
         [data-testid="stMainBlockContainer"] {
-            max-width: none;
-            padding: 0;
+            max-width: none !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            height: 100dvh !important;
+        }
+        [data-testid="stVerticalBlock"] {
+            gap: 0 !important;
+        }
+        [data-testid="stElementContainer"]:has(> [data-testid="stMarkdownContainer"]) {
+            display: none !important;
+        }
+        [data-testid="stElementContainer"]:has(iframe),
+        [data-testid="stElementContainer"]:has(iframe) > div,
+        [data-testid="stIFrame"],
+        [data-testid="stIFrame"] > iframe,
+        iframe {
+            width: 100% !important;
+            height: 100dvh !important;
+            min-height: 100dvh !important;
+            border: 0 !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            display: block !important;
         }
         </style>
         """,
@@ -185,7 +215,12 @@ def main() -> None:
 
     template = template_environment.get_template("index.html")
     portfolio_html = template.render(profile=RESUME_DATA)
-    components.html(portfolio_html, height=850, scrolling=True)
+    if hasattr(st, "iframe"):
+        st.iframe(portfolio_html, width="stretch", height=900)
+    else:
+        import streamlit.components.v1 as components
+
+        components.html(portfolio_html, height=900, scrolling=True)
 
 
 if __name__ == "__main__":

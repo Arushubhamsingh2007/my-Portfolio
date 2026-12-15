@@ -514,11 +514,11 @@
       const done = () => resolve();
       videoEl.muted = true;
       videoEl.playsInline = true;
-      videoEl.addEventListener('canplaythrough', done, { once: true });
+      videoEl.addEventListener('canplay', done, { once: true });
       videoEl.addEventListener('error', done, { once: true });
       videoEl.src = url;
       videoEl.load();
-      if (videoEl.readyState >= 4) resolve();
+      if (videoEl.readyState >= 3) resolve();
     });
   }
 
@@ -709,7 +709,14 @@
       const body = encodeURIComponent(
         `From: ${payload.name}\nEmail: ${payload.email}\n\n${payload.message}`,
       );
-      window.location.href = `mailto:ashubham701080@gmail.com?subject=${subject}&body=${body}`;
+      const mailtoUrl = `mailto:ashubham701080@gmail.com?subject=${subject}&body=${body}`;
+      const mailLink = document.createElement('a');
+      mailLink.href = mailtoUrl;
+      mailLink.target = '_top';
+      mailLink.rel = 'noopener noreferrer';
+      document.body.appendChild(mailLink);
+      mailLink.click();
+      mailLink.remove();
       status.textContent = 'Your email app should open with this message. You can also email ashubham701080@gmail.com directly.';
     });
   }
