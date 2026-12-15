@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ profile.name }} — AI Engineer &amp; Developer</title>
+  <meta
+    name="description"
+    content="Portfolio of Aru Shubham Singh — AI Engineer and B.Tech student with hands-on experience in Python, Artificial Intelligence, Machine Learning, Deep Learning, Data Science, React, and Node.js."
+  />
+  <link
+    rel="preload"
+    as="font"
+    type="font/woff2"
+    href="https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2"
+    crossorigin
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Patrick+Hand&display=swap"
+  />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <nav class="site-nav" id="site-nav" aria-label="Page sections">
+    <div class="nav-dock" id="nav-dock">
+      <div class="nav-rail" aria-hidden="true">
+        <span class="nav-rail-track"></span>
+        <span class="nav-rail-fill" id="nav-progress-fill"></span>
+        <span class="nav-rail-indicator" id="nav-active-indicator"></span>
+      </div>
+      <div class="nav-pills" role="list">
+        <a href="#top" class="nav-pill is-active" data-section="top" role="listitem" aria-current="true">
+          <span class="nav-num">01</span>
+          <span class="nav-label">Home</span>
+        </a>
+        <a href="#about" class="nav-pill" data-section="about" role="listitem">
+          <span class="nav-num">02</span>
+          <span class="nav-label">About</span>
+        </a>
+        <a href="#education" class="nav-pill" data-section="education" role="listitem">
+          <span class="nav-num">03</span>
+          <span class="nav-label">Study</span>
+        </a>
+        <a href="#projects" class="nav-pill" data-section="projects" role="listitem">
+          <span class="nav-num">04</span>
+          <span class="nav-label">Projects</span>
+        </a>
+        <a href="#skills" class="nav-pill" data-section="skills" role="listitem">
+          <span class="nav-num">05</span>
+          <span class="nav-label">Skills</span>
+        </a>
+        <a href="#achievements" class="nav-pill" data-section="achievements" role="listitem">
+          <span class="nav-num">06</span>
+          <span class="nav-label">Notes</span>
+        </a>
+        <a href="#contact" class="nav-pill" data-section="contact" role="listitem">
+          <span class="nav-num">07</span>
+          <span class="nav-label">Contact</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Full-screen 100svh cinematic hero (7.4s intro animation unchanged) -->
+  <header class="hero intro" id="top">
+    <div class="stage" id="stage">
+      <!-- 1. Back layer: sky image + two rain loop videos + top shade -->
+      <div class="layer layer-back" id="layer-back">
+        <img
+          class="layer-img"
+          id="back-img"
+          alt="Rainy violet storm sky over dark harbour water and misty mountain ridges"
+          decoding="async"
+        />
+        <video
+          class="layer-video rain-video"
+          id="rain-a"
+          muted
+          playsinline
+          preload="auto"
+          aria-hidden="true"
+        ></video>
+        <video
+          class="layer-video rain-video"
+          id="rain-b"
+          muted
+          playsinline
+          preload="auto"
+          aria-hidden="true"
+        ></video>
+        <div class="top-shade" id="top-shade" aria-hidden="true"></div>
+      </div>
+
+      <!-- 2. Headline block (between back and mid layers) -->
+      <div class="headline-wrap" id="headline-wrap">
+        <div class="headline-block" id="headline-block">
+          <p class="headline-kicker" id="headline-kicker">{{ profile.hero_kicker }}</p>
+          <h1
+            class="headline-word"
+            id="headline-word"
+            aria-label="{{ profile.hero_kicker }} {{ profile.name }}"
+          >
+            <span class="headline-wing headline-wing-left" id="wing-left" aria-hidden="true">Aru</span>
+            {%- for ch in profile.hero_word -%}
+            <span class="headline-letter" aria-hidden="true">{{ ch }}</span>
+            {%- endfor -%}
+            <span class="headline-wing headline-wing-right" id="wing-right" aria-hidden="true">Singh</span>
+          </h1>
+        </div>
+      </div>
+
+      <!-- 3. Mid layer: neon harbour skyline -->
+      <div class="layer layer-mid" id="layer-mid">
+        <img
+          class="layer-img"
+          id="mid-img"
+          alt="Neon city skyline and harbour reflections"
+          decoding="async"
+        />
+      </div>
+
+      <!-- 4. Front layer: glass tint panel, then front silhouette & railing image -->
+      <div class="layer layer-front" id="layer-front">
+        <div class="glass-tint" aria-hidden="true"></div>
+        <img
+          class="layer-img layer-front-img"
+          id="front-img"
+          src="{{ url_for('static', filename='images/front_user.webp') }}"
+          alt="{{ profile.name }} standing at the glass balcony railing overlooking the rainy harbour skyline"
+          decoding="async"
+        />
+      </div>
+    </div>
+
+    <!-- Front-page scrapbook additions (appear after the 7.4s intro settles) -->
+    <!-- String of waving triangle bunting flags across the top -->
+    <div class="hero-bunting" aria-hidden="true">
+      <svg class="bunting-string" viewBox="0 0 1440 46" preserveAspectRatio="none">
+        <path d="M0,4 Q720,42 1440,4" fill="none" stroke="rgba(255, 248, 232, 0.72)" stroke-width="2" stroke-dasharray="6 4" />
+      </svg>
+      <div class="bunting-flags">
+        <span class="bunting-flag bf-1"></span>
+        <span class="bunting-flag bf-2"></span>
+        <span class="bunting-flag bf-3"></span>
+        <span class="bunting-flag bf-4"></span>
+        <span class="bunting-flag bf-5"></span>
+        <span class="bunting-flag bf-6"></span>
+        <span class="bunting-flag bf-7"></span>
+        <span class="bunting-flag bf-8"></span>
+        <span class="bunting-flag bf-9"></span>
+        <span class="bunting-flag bf-10"></span>
+        <span class="bunting-flag bf-11"></span>
+        <span class="bunting-flag bf-12"></span>
+      </div>
+    </div>
+
+    <!-- 3 small flags floating gently across the sky -->
+    <div class="hero-floating-flags" aria-hidden="true">
+      <div class="floating-flag ff-1">
+        <span class="ff-pole"></span>
+        <span class="ff-pennant ff-coral"></span>
+      </div>
+      <div class="floating-flag ff-2">
+        <span class="ff-pole"></span>
+        <span class="ff-pennant ff-mustard"></span>
+      </div>
+      <div class="floating-flag ff-3">
+        <span class="ff-pole"></span>
+        <span class="ff-pennant ff-sage"></span>
+      </div>
+    </div>
+
+    <!-- Tilted die-cut stickers around the portrait (strictly from resume) -->
+    <div class="hero-stickers" aria-label="Profile highlights">
+      <div class="sticker sticker-hello" style="--rot: -8deg;">Hello!</div>
+      <div class="sticker sticker-name" style="--rot: 5deg;">{{ profile.name }}</div>
+      <div class="sticker sticker-role" style="--rot: -5deg;">{{ profile.hero_kicker }}</div>
+      <div class="sticker sticker-college" style="--rot: 6deg;">{{ profile.education[0].institution }}</div>
+      <div class="sticker sticker-skills" style="--rot: -4deg;">Python &middot; AI / ML &middot; React</div>
+      <div class="sticker sticker-city" style="--rot: 7deg;">Allahabad, Uttar Pradesh</div>
+    </div>
+
+    <!-- Opening box (z-index 6): aerial rooftop pool still + tilt video -->
+    <div class="opening" id="opening" aria-hidden="true">
+      <img
+        class="opening-img"
+        id="aerial-img"
+        alt=""
+        decoding="async"
+      />
+      <video
+        class="opening-video"
+        id="tilt-video"
+        muted
+        playsinline
+        preload="auto"
+      ></video>
+    </div>
+
+    <!-- Doors box (z-index 7): black lacquer doors split from exact centre -->
+    <div class="doors" id="doors" aria-hidden="true">
+      <div class="door door-left" id="door-left"></div>
+      <div class="door door-right" id="door-right"></div>
+    </div>
+
+    <a href="#about" class="scroll-cue" id="scroll-cue" aria-label="Scroll to portfolio details">
+      <span>Open Scrapbook</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <path d="M12 5v14M6 13l6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </a>
+    <span class="path-anchor hero-path-anchor" aria-hidden="true"></span>
+  </header>
+
+  <!-- Custom Pencil Cursor & Click Paper Confetti Overlay (desktop fine pointer only) -->
+  <canvas class="confetti-canvas" id="confetti-canvas" aria-hidden="true"></canvas>
+  <div class="pencil-cursor" id="pencil-cursor" aria-hidden="true">
+    <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
+      <path d="M4 28L7 19L22 4L28 10L13 25L4 28Z" fill="#F4C552" stroke="#231F20" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M19 7L25 13" stroke="#231F20" stroke-width="2"/>
+      <path d="M22 4L25 1C26 0 28 0 29 1L31 3C32 4 32 6 31 7L28 10L22 4Z" fill="#F28C7D" stroke="#231F20" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M4 28L7 19L13 25L4 28Z" fill="#F6E5C9" stroke="#231F20" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M4 28L5.6 23.4L8.6 26.4L4 28Z" fill="#231F20"/>
+    </svg>
+  </div>
+
+  <!-- Scrapbook Sections (Warm Cream Paper Notebook) -->
+  <main class="portfolio-main">
+    <svg class="story-path" id="story-path" aria-hidden="true" preserveAspectRatio="none">
+      <path class="story-path-guide" id="story-path-guide"></path>
+      <path class="story-path-trace" id="story-path-trace"></path>
+      <g class="story-path-head" id="story-path-head">
+        <circle class="story-path-halo" r="10" cx="0" cy="0"></circle>
+        <circle class="story-path-dot" r="5" cx="0" cy="0"></circle>
+      </g>
+    </svg>
+    <!-- About, Polaroid Photo, Hand-Drawn Education Timeline & Torn-Paper Leadership -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header" data-reveal style="--tilt: -1deg;">
+          <span class="tape-label">Page 01 &middot; Field Notes</span>
+          <h2 class="section-title">
+            About Me
+            <svg class="doodle-underline" viewBox="0 0 220 14" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M3,9 Q60,2 115,8 T217,6" fill="none" stroke="#f28c7d" stroke-width="3.5" stroke-linecap="round"/>
+            </svg>
+          </h2>
+        </div>
+
+        <div class="about-grid">
+          <!-- Polaroid Photo Card with Tape Strips -->
+          <div class="polaroid-card" data-reveal style="--tilt: -2.4deg; --reveal-delay: 0.05s;">
+            <span class="washi-tape tape-top-left" aria-hidden="true"></span>
+            <span class="washi-tape tape-top-right" aria-hidden="true"></span>
+            <div class="photo-frame">
+              <img
+                src="{{ url_for('static', filename='images/profile.jpg') }}"
+                alt="Portrait of {{ profile.name }}"
+                class="profile-photo"
+              />
+            </div>
+            <div class="polaroid-caption">
+              <p class="polaroid-name">{{ profile.name }}</p>
+              <p class="polaroid-role">{{ profile.hero_kicker }}</p>
+              <p class="polaroid-location">{{ profile.location }}</p>
+              <div class="photo-quick-links">
+                <a href="tel:{{ profile.phone }}" class="chip-link">{{ profile.phone }}</a>
+                <a href="mailto:{{ profile.email }}" class="chip-link">{{ profile.email }}</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-details">
+            <!-- Summary Lined Paper Card with Paperclip -->
+            <div class="paper-card lined-card" data-reveal style="--tilt: 0.8deg; --reveal-delay: 0.1s;">
+              <svg class="paperclip-icon" viewBox="0 0 36 72" aria-hidden="true">
+                <path d="M12,60 V18 A8,8 0 0 1 28,18 V54 A12,12 0 0 1 4,54 V24" fill="none" stroke="#6c757d" stroke-width="3.2" stroke-linecap="round"/>
+              </svg>
+              <h3 class="card-heading">Professional Summary</h3>
+              <p class="summary-text">{{ profile.summary }}</p>
+            </div>
+
+            <!-- Hand-Drawn Education Timeline with Doodle Arrows -->
+            <div class="paper-card timeline-card" id="education" data-reveal style="--tilt: -0.7deg; --reveal-delay: 0.16s;">
+              <span class="push-pin pin-blue" aria-hidden="true"></span>
+              <h3 class="card-heading">Education Timeline</h3>
+              <div class="hand-timeline">
+                {% for edu in profile.education %}
+                <article class="timeline-step">
+                  <div class="timeline-marker" aria-hidden="true">
+                    <span class="doodle-dot"></span>
+                    {% if not loop.last %}
+                    <svg class="doodle-arrow" viewBox="0 0 24 44" aria-hidden="true">
+                      <path d="M12,2 Q15,20 12,38 M6,31 L12,40 L18,31" fill="none" stroke="#231f20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    {% endif %}
+                  </div>
+                  <div class="timeline-content">
+                    <div class="timeline-row-top">
+                      <h4 class="item-title">{{ edu.institution }}</h4>
+                      <div class="timeline-meta">
+                        <span class="stamp-year">{{ edu.year }}</span>
+                        {% if edu.score %}
+                        <span class="stamp-score">{{ edu.score }}</span>
+                        {% endif %}
+                      </div>
+                    </div>
+                    <p class="item-subtitle">{{ edu.credential }}</p>
+                  </div>
+                </article>
+                {% endfor %}
+              </div>
+            </div>
+
+            <!-- Torn Paper Leadership Note -->
+            <div class="paper-card torn-card" data-reveal style="--tilt: 1.1deg; --reveal-delay: 0.22s;">
+              <span class="push-pin pin-red" aria-hidden="true"></span>
+              <h3 class="card-heading">Leadership &amp; Interests</h3>
+              <ul class="bullet-list">
+                {% for item in profile.leadership %}
+                <li>{{ item }}</li>
+                {% endfor %}
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="travel-stop-row travel-stop-row-right">
+          <figure class="travel-scene-card" data-reveal style="--tilt: -1.4deg; --reveal-delay: 0.08s;">
+            <span class="washi-tape tape-top-right" aria-hidden="true"></span>
+            <div class="travel-scene-frame">
+              <img src="{{ url_for('static', filename='images/scene-trail.jpg') }}" alt="Watercolor illustration of a mountain hiking trail with backpack and brass compass" />
+            </div>
+            <figcaption>
+              <span class="travel-scene-stamp">Field Trail &middot; Journey</span>
+              <p>Always exploring new terrain — connecting engineering, AI, and hands-on discovery.</p>
+            </figcaption>
+          </figure>
+          <figure class="travel-stop snapshot" data-reveal style="--tilt: 1.8deg;">
+            <span class="washi-tape tape-top-left" aria-hidden="true"></span>
+            <span class="path-anchor travel-waypoint" aria-hidden="true"></span>
+            <div class="travel-stop-header">
+              <span class="travel-stop-badge">Stop 01 &middot; Field Trail</span>
+            </div>
+            <button
+              class="snapshot-open"
+              type="button"
+              data-lightbox-src="{{ url_for('static', filename='images/travel-outdoors.jpg') }}"
+              data-lightbox-alt="{{ profile.name }} outdoors in a maroon jacket"
+              aria-label="Enlarge outdoors portrait of {{ profile.name }}"
+            >
+              <img src="{{ url_for('static', filename='images/travel-outdoors.jpg') }}" alt="{{ profile.name }} outdoors in a maroon jacket" />
+            </button>
+            <figcaption>On the Trail &middot; Outdoors</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects as Pinned / Taped Cards that Straighten & Lift on Hover -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-header" data-reveal style="--tilt: 0.7deg;">
+          <span class="tape-label">Page 02 &middot; Pinned Builds</span>
+          <h2 class="section-title">
+            Projects
+            <svg class="doodle-underline" viewBox="0 0 180 14" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M4,8 Q50,13 95,5 T176,9" fill="none" stroke="#8cc49e" stroke-width="3.5" stroke-linecap="round"/>
+            </svg>
+          </h2>
+        </div>
+
+        <div class="projects-grid">
+          {% set proj_tilts = ['-2deg', '1.6deg', '-1.4deg'] %}
+          {% set pin_classes = ['pin-coral', 'pin-teal', 'pin-mustard'] %}
+          {% for project in profile.projects %}
+          <article
+            class="project-card"
+            data-reveal
+            style="--tilt: {{ proj_tilts[loop.index0 % 3] }}; --reveal-delay: {{ loop.index0 * 0.08 }}s;"
+          >
+            <span class="push-pin {{ pin_classes[loop.index0 % 3] }}" aria-hidden="true"></span>
+            <div class="project-stamp">Project #0{{ loop.index }}</div>
+            <h3 class="project-title">{{ project.title }}</h3>
+            <p class="project-desc">{{ project.description }}</p>
+            <div class="tag-row">
+              {% for tech in project.stack %}
+              <span class="tech-tag">{{ tech }}</span>
+              {% endfor %}
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+        <div class="travel-stop-row travel-stop-row-left">
+          <figure class="travel-stop snapshot" data-reveal style="--tilt: -1.8deg;">
+            <span class="washi-tape tape-top-right" aria-hidden="true"></span>
+            <span class="path-anchor travel-waypoint" aria-hidden="true"></span>
+            <div class="travel-stop-header">
+              <span class="travel-stop-badge">Stop 02 &middot; Build Log</span>
+            </div>
+            <button
+              class="snapshot-open"
+              type="button"
+              data-lightbox-src="{{ url_for('static', filename='images/travel-cosmos.jpg') }}"
+              data-lightbox-alt="{{ profile.name }} wearing an Astrological Cosmos T-shirt"
+              aria-label="Enlarge Cosmos portrait of {{ profile.name }}"
+            >
+              <img src="{{ url_for('static', filename='images/travel-cosmos.jpg') }}" alt="{{ profile.name }} wearing an Astrological Cosmos T-shirt" />
+            </button>
+            <figcaption>Exploring AI &amp; Shipping Ideas</figcaption>
+          </figure>
+          <figure class="travel-scene-card" data-reveal style="--tilt: 1.4deg; --reveal-delay: 0.08s;">
+            <span class="washi-tape tape-top-left" aria-hidden="true"></span>
+            <div class="travel-scene-frame">
+              <img src="{{ url_for('static', filename='images/scene-cosmos.jpg') }}" alt="Watercolor illustration of a laptop, coffee cup, and swirling cosmos constellations" />
+            </div>
+            <figcaption>
+              <span class="travel-scene-stamp">Cosmos Lab &middot; AI / ML</span>
+              <p>Turning curiosity into real-world machine learning, Python, and full-stack web builds.</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills as Colorful Sticky Notes & Stamp Badges + Certifications -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-header" data-reveal style="--tilt: -0.8deg;">
+          <span class="tape-label">Page 03 &middot; Sticky Notes</span>
+          <h2 class="section-title">
+            Technical Skills &amp; Certifications
+            <svg class="doodle-underline" viewBox="0 0 260 14" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M4,9 Q75,2 140,9 T256,6" fill="none" stroke="#f4c552" stroke-width="3.5" stroke-linecap="round"/>
+            </svg>
+          </h2>
+        </div>
+
+        <div class="skills-grid">
+          {% set note_themes = ['note-yellow', 'note-mint', 'note-sky', 'note-pink', 'note-lavender', 'note-peach', 'note-cream'] %}
+          {% set note_tilts = ['-1.8deg', '1.4deg', '-1.2deg', '2deg', '-1.5deg', '1.2deg', '-0.9deg'] %}
+          {% for group in profile.skills %}
+          <div
+            class="skill-note {{ note_themes[loop.index0 % 7] }}"
+            data-reveal
+            style="--tilt: {{ note_tilts[loop.index0 % 7] }}; --reveal-delay: {{ loop.index0 * 0.05 }}s;"
+          >
+            <span class="washi-tape tape-center" aria-hidden="true"></span>
+            <h3 class="skill-category">{{ group.category }}</h3>
+            <div class="tag-row">
+              {% for item in group['items'] %}
+              <span class="skill-pill">{{ item }}</span>
+              {% endfor %}
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+
+        <div class="cert-block" id="achievements">
+          <h3 class="subsection-title" data-reveal style="--tilt: 0.6deg;">Certifications &amp; Badges</h3>
+          <div class="cert-grid">
+            {% set cert_tilts = ['-1.2deg', '1.3deg', '0.9deg', '-1.1deg'] %}
+            {% for cert in profile.certifications %}
+            <article
+              class="cert-card"
+              data-reveal
+              style="--tilt: {{ cert_tilts[loop.index0 % 4] }}; --reveal-delay: {{ loop.index0 * 0.06 }}s;"
+            >
+              <span class="washi-tape tape-top-left" aria-hidden="true"></span>
+              <span class="cert-badge">Verified</span>
+              <h4 class="cert-title">{{ cert.title }}</h4>
+              <p class="cert-desc">{{ cert.description }}</p>
+            </article>
+            {% endfor %}
+          </div>
+        </div>
+        <div class="travel-stop-row travel-stop-row-right">
+          <figure class="travel-scene-card" data-reveal style="--tilt: -1.3deg; --reveal-delay: 0.08s;">
+            <span class="washi-tape tape-top-right" aria-hidden="true"></span>
+            <div class="travel-scene-frame">
+              <img src="{{ url_for('static', filename='images/scene-celebration.jpg') }}" alt="Watercolor illustration of campus archway with lanterns and marigold garlands" />
+            </div>
+            <figcaption>
+              <span class="travel-scene-stamp">Hackathons &amp; Campus</span>
+              <p>From Smart India Hackathon prototypes to campus celebrations along the way.</p>
+            </figcaption>
+          </figure>
+          <figure class="travel-stop snapshot" data-reveal style="--tilt: 1.6deg;">
+            <span class="washi-tape tape-top-left" aria-hidden="true"></span>
+            <span class="path-anchor travel-waypoint" aria-hidden="true"></span>
+            <div class="travel-stop-header">
+              <span class="travel-stop-badge">Stop 03 &middot; Milestones</span>
+            </div>
+            <button
+              class="snapshot-open"
+              type="button"
+              data-lightbox-src="{{ url_for('static', filename='images/travel-celebration.png') }}"
+              data-lightbox-alt="{{ profile.name }} in traditional attire at a celebration"
+              aria-label="Enlarge celebration portrait of {{ profile.name }}"
+            >
+              <img src="{{ url_for('static', filename='images/travel-celebration.png') }}" alt="{{ profile.name }} in traditional attire at a celebration" />
+            </button>
+            <figcaption>Celebrations &amp; Campus Moments</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Postcard & Notebook Message Pad -->
+    <section class="section section-contact" id="contact">
+      <div class="container">
+        <div class="section-header" data-reveal style="--tilt: 0.5deg;">
+          <span class="tape-label">Page 04 &middot; Postcard</span>
+          <h2 class="section-title">
+            Contact
+            <svg class="doodle-underline" viewBox="0 0 160 14" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M4,8 Q45,2 90,9 T156,6" fill="none" stroke="#7ec4cf" stroke-width="3.5" stroke-linecap="round"/>
+            </svg>
+          </h2>
+        </div>
+
+        <div class="contact-grid">
+          <div class="paper-card postcard-card" data-reveal style="--tilt: -1.4deg; --reveal-delay: 0.06s;">
+            <span class="postage-stamp" aria-hidden="true">AIR MAIL</span>
+            <h3 class="card-heading">Direct Details</h3>
+            <dl class="contact-list">
+              <div class="contact-row">
+                <dt>Name</dt>
+                <dd>{{ profile.name }}</dd>
+              </div>
+              <div class="contact-row">
+                <dt>Phone</dt>
+                <dd><a href="tel:{{ profile.phone }}">{{ profile.phone }}</a></dd>
+              </div>
+              <div class="contact-row">
+                <dt>Email</dt>
+                <dd><a href="mailto:{{ profile.email }}">{{ profile.email }}</a></dd>
+              </div>
+              <div class="contact-row">
+                <dt>Location</dt>
+                <dd>{{ profile.location }}</dd>
+              </div>
+            </dl>
+          </div>
+
+          <form class="paper-card lined-card contact-form" id="contact-form" data-reveal style="--tilt: 1deg; --reveal-delay: 0.12s;" novalidate>
+            <span class="washi-tape tape-top-right" aria-hidden="true"></span>
+            <h3 class="card-heading">Write a Note</h3>
+            <div class="form-field">
+              <label for="contact-name">Your Name</label>
+              <input id="contact-name" name="name" type="text" required autocomplete="name" placeholder="Enter your name" />
+            </div>
+            <div class="form-field">
+              <label for="contact-email">Your Email</label>
+              <input id="contact-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com" />
+            </div>
+            <div class="form-field">
+              <label for="contact-message">Message</label>
+              <textarea id="contact-message" name="message" rows="4" required placeholder="Write your message..."></textarea>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn-primary">Stick Note &amp; Send</button>
+              <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+            </div>
+          </form>
+        </div>
+        <div class="travel-finish">
+          <span class="path-anchor contact-path-anchor" aria-hidden="true"></span>
+          <span class="travel-finish-badge">Destination &middot; Say Hello</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>{{ profile.name }}</span>
+      <span>{{ profile.location }}</span>
+    </div>
+  </footer>
+
+  <dialog class="photo-viewer" id="photo-viewer" aria-label="Expanded portrait">
+    <button class="photo-viewer-close" type="button" aria-label="Close expanded portrait">&times;</button>
+    <img id="photo-viewer-image" alt="" />
+    <p id="photo-viewer-caption"></p>
+  </dialog>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='js/scrapbook.js') }}" defer></script>
+</body>
+</html>
