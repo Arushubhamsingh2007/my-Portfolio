@@ -687,41 +687,30 @@
     updateNavState();
   }
 
-  // Contact form handler wired to Flask /api/contact
+  // Open a prefilled email because Streamlit does not expose Flask routes.
   function initContactForm() {
     const form = document.getElementById('contact-form');
     const status = document.getElementById('form-status');
     if (!form || !status) return;
 
-    form.addEventListener('submit', async (event) => {
+    form.addEventListener('submit', (event) => {
       event.preventDefault();
       status.classList.remove('is-error');
-      status.textContent = 'Sending...';
 
       const payload = {
-        name: form.elements.name.value,
-        email: form.elements.email.value,
-        message: form.elements.message.value,
+        name: form.elements.name.value.trim(),
+        email: form.elements.email.value.trim(),
+        message: form.elements.message.value.trim(),
       };
 
-      try {
-        const res = await fetch('/api/contact', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload),
-        });
-        const data = await res.json();
-        if (!res.ok || !data.ok) {
-          status.classList.add('is-error');
-          status.textContent = data.error || 'Could not send message.';
-          return;
-        }
-        status.textContent = data.message;
-        form.reset();
-      } catch (_) {
-        status.classList.add('is-error');
-        status.textContent = 'Network error. Please email ashubham701080@gmail.com directly.';
-      }
+      if (!form.reportValidity()) return;
+
+      const subject = encodeURIComponent(`Portfolio message from ${payload.name}`);
+      const body = encodeURIComponent(
+        `From: ${payload.name}\nEmail: ${payload.email}\n\n${payload.message}`,
+      );
+      window.location.href = `mailto:ashubham701080@gmail.com?subject=${subject}&body=${body}`;
+      status.textContent = 'Your email app should open with this message. You can also email ashubham701080@gmail.com directly.';
     });
   }
 

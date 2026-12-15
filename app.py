@@ -1,11 +1,11 @@
+from pathlib import Path
+
 import streamlit as st
+import streamlit.components.v1 as components
+from jinja2 import Environment, FileSystemLoader, select_autoescape
 
-st.title("Aru Shubham Singh - Portfolio")
-st.write("Testing if Streamlit is working...")
 
-from flask import Flask, jsonify, render_template, request
-
-app = Flask(__name__)
+BASE_DIR = Path(__file__).resolve().parent
 
 RESUME_DATA = {
     "name": "Aru Shubham Singh",
@@ -76,10 +76,7 @@ RESUME_DATA = {
             "category": "Programming Languages",
             "items": ["Python", "Java", "C", "JavaScript"],
         },
-        {
-            "category": "Operating Systems",
-            "items": ["Linux"],
-        },
+        {"category": "Operating Systems", "items": ["Linux"]},
         {
             "category": "Frameworks & Tools",
             "items": ["React", "Node.js", "JSON", "Tableau"],
@@ -95,10 +92,7 @@ RESUME_DATA = {
                 "Cybersecurity",
             ],
         },
-        {
-            "category": "Web Development",
-            "items": ["React", "Node.js", "JSON"],
-        },
+        {"category": "Web Development", "items": ["React", "Node.js", "JSON"]},
         {
             "category": "Hackathon Participation",
             "items": ["Smart India Hackathon", "Uhack"],
@@ -154,47 +148,45 @@ RESUME_DATA = {
 }
 
 
-@app.route("/")
-def index():
-    """Render the portfolio landing page with the Harborlux-style hero."""
-    return render_template("index.html", profile=RESUME_DATA)
+def static_url(endpoint: str, filename: str) -> str:
+    if endpoint != "static":
+        raise ValueError(f"Unsupported template endpoint: {endpoint}")
+    return f"/app/static/{filename}"
 
 
-@app.route("/api/profile")
-def api_profile():
-    """Return the structured resume profile JSON."""
-    return jsonify(RESUME_DATA)
+template_environment = Environment(
+    loader=FileSystemLoader(BASE_DIR / "templates"),
+    autoescape=select_autoescape(("html", "xml")),
+)
+template_environment.globals["url_for"] = static_url
 
 
-@app.route("/api/contact", methods=["POST"])
-def api_contact():
-    """Validate an incoming contact inquiry payload."""
-    data = request.get_json(silent=True) or {}
-    name = (data.get("name") or "").strip()
-    email = (data.get("email") or "").strip()
-    message = (data.get("message") or "").strip()
-
-    if not name or not email or not message:
-        return (
-            jsonify(
-                {
-                    "ok": False,
-                    "error": "Please fill in your name, email, and message.",
-                }
-            ),
-            400,
-        )
-
-    return jsonify(
-        {
-            "ok": True,
-            "message": (
-                f"Thank you, {name}. Your message has been recorded — you can also "
-                f"reach Aru Shubham Singh directly at {RESUME_DATA['email']}."
-            ),
+def main() -> None:
+    st.set_page_config(
+        page_title="Aru Shubham Singh — Portfolio",
+        page_icon="📓",
+        layout="wide",
+        initial_sidebar_state="collapsed",
+    )
+    st.markdown(
+        """
+        <style>
+        [data-testid="stHeader"], [data-testid="stToolbar"], footer {
+            display: none;
         }
+        [data-testid="stMainBlockContainer"] {
+            max-width: none;
+            padding: 0;
+        }
+        </style>
+        """,
+        unsafe_allow_html=True,
     )
 
+    template = template_environment.get_template("index.html")
+    portfolio_html = template.render(profile=RESUME_DATA)
+    components.html(portfolio_html, height=850, scrolling=True)
 
-# if __name__ == "__main__":
-#     app.run(debug=True, host="127.0.0.1", port=5000)
+
+if __name__ == "__main__":
+    main()
