@@ -1,3 +1,5 @@
+import base64
+import mimetypes
 from pathlib import Path
 
 import streamlit as st
@@ -5,6 +7,9 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 
 BASE_DIR = Path(__file__).resolve().parent
+STATIC_DIR = BASE_DIR / "static"
+
+mimetypes.add_type("image/webp", ".webp")
 
 RESUME_DATA = {
     "name": "Aru Shubham Singh",
@@ -150,6 +155,12 @@ RESUME_DATA = {
 def static_url(endpoint: str, filename: str) -> str:
     if endpoint != "static":
         raise ValueError(f"Unsupported template endpoint: {endpoint}")
+    asset_path = (STATIC_DIR / filename).resolve()
+    if asset_path.is_relative_to(STATIC_DIR.resolve()) and asset_path.is_file():
+        mime_type, _ = mimetypes.guess_type(str(asset_path))
+        mime_type = mime_type or "application/octet-stream"
+        encoded = base64.b64encode(asset_path.read_bytes()).decode("ascii")
+        return f"data:{mime_type};base64,{encoded}"
     return f"/app/static/{filename}"
 
 
@@ -158,6 +169,20 @@ template_environment = Environment(
     autoescape=select_autoescape(("html", "xml")),
 )
 template_environment.globals["url_for"] = static_url
+
+
+@st.cache_data(show_spinner=False)
+def build_portfolio_html() -> str:
+    inline_css = (STATIC_DIR / "css" / "style.css").read_text(encoding="utf-8")
+    inline_main_js = (STATIC_DIR / "js" / "main.js").read_text(encoding="utf-8")
+    inline_scrapbook_js = (STATIC_DIR / "js" / "scrapbook.js").read_text(encoding="utf-8")
+    template = template_environment.get_template("index.html")
+    return template.render(
+        profile=RESUME_DATA,
+        inline_css=inline_css,
+        inline_main_js=inline_main_js,
+        inline_scrapbook_js=inline_scrapbook_js,
+    )
 
 
 def main() -> None:
@@ -213,8 +238,7 @@ def main() -> None:
         unsafe_allow_html=True,
     )
 
-    template = template_environment.get_template("index.html")
-    portfolio_html = template.render(profile=RESUME_DATA)
+    portfolio_html = build_portfolio_html()
     if hasattr(st, "iframe"):
         st.iframe(portfolio_html, width="stretch", height=900)
     else:

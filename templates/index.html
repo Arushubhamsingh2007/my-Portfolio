@@ -21,7 +21,11 @@
     rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Patrick+Hand&display=swap"
   />
+  {% if inline_css %}
+  <style>{{ inline_css | safe }}</style>
+  {% else %}
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  {% endif %}
 </head>
 <body>
   <nav class="site-nav" id="site-nav" aria-label="Page sections">
@@ -496,11 +500,11 @@
             <button
               class="snapshot-open"
               type="button"
-              data-lightbox-src="{{ url_for('static', filename='images/travel-celebration.png') }}"
+              data-lightbox-src="{{ url_for('static', filename='images/travel-celebration.jpg') }}"
               data-lightbox-alt="{{ profile.name }} in traditional attire at a celebration"
               aria-label="Enlarge celebration portrait of {{ profile.name }}"
             >
-              <img src="{{ url_for('static', filename='images/travel-celebration.png') }}" alt="{{ profile.name }} in traditional attire at a celebration" />
+              <img src="{{ url_for('static', filename='images/travel-celebration.jpg') }}" alt="{{ profile.name }} in traditional attire at a celebration" />
             </button>
             <figcaption>Celebrations &amp; Campus Moments</figcaption>
           </figure>
@@ -587,7 +591,12 @@
     <p id="photo-viewer-caption"></p>
   </dialog>
 
+  {% if inline_main_js %}
+  <script>{{ inline_main_js | safe }}</script>
+  <script>{{ inline_scrapbook_js | safe }}</script>
+  {% else %}
   <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
   <script src="{{ url_for('static', filename='js/scrapbook.js') }}" defer></script>
+  {% endif %}
 </body>
 </html>
