@@ -1,3 +1,8 @@
+import streamlit as st
+
+st.title("Aru Shubham Singh - Portfolio")
+st.write("Testing if Streamlit is working...")
+
 from flask import Flask, jsonify, render_template, request
 
 app = Flask(__name__)
